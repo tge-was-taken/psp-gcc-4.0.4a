@@ -8,9 +8,11 @@ Sony's GCC 4.0.4 based psp-gcc. It is:
 - plus the changes of the [LBP-PSP-Decomp](https://github.com/Jstar269/LBP-PSP-Decomp/tree/a8140a3/toolchain/gcc4)
   GCC 4.x build kit (its build 4.0.4c),
 - plus the seven GCC diffs of [invizimals-decomp](https://github.com/YggdrasziI/invizimals-decomp/tree/5fdcbeb/tools/gcc)
-  (build 4.0.4a; rationale in its [notes/COMPILER.md](https://github.com/YggdrasziI/invizimals-decomp/blob/5fdcbeb/notes/COMPILER.md)).
+  (build 4.0.4a; rationale in its [notes/COMPILER.md](https://github.com/YggdrasziI/invizimals-decomp/blob/5fdcbeb/notes/COMPILER.md)),
+- plus `patches/allegrex-mult-cost-4.0.4.diff`: the Allegrex integer multiply cost is `COSTS_N_INSNS (5)`, as in
+  Sony's compiler (from release v4.0.4b; the file names stay 4.0.4a).
 
-Thanks to the authors of those projects; this repo only packages their work.
+Thanks to the authors of those projects; this repo packages their work.
 
 ## Release
 
@@ -39,5 +41,5 @@ Host requirements are listed in `lbp-gcc4-kit/README.md`. The release was built 
 
 GPL-3.0-or-later, see `LICENSE`. `lbp-gcc4-kit/` and `invizimals/` are unmodified copies of the commits linked
 above and keep their own notices (GPL-3.0-or-later; `host-qsort-4.0.4.diff` also BSD-3-Clause).
-`pspdev/65aaa94632-gcc-4.0.2.patch` and GCC itself are GPL-2.0-or-later. `build.sh` and `package.sh` are
-Copyright (C) 2026 TGE.
+`pspdev/65aaa94632-gcc-4.0.2.patch` and GCC itself are GPL-2.0-or-later. `build.sh`, `package.sh` and
+`patches/` are Copyright (C) 2026 TGE.

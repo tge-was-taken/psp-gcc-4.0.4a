@@ -1,0 +1,19 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+Copyright (C) 2026 TGE
+Integer multiply cost for the Allegrex: COSTS_N_INSNS (5) in mips_rtx_costs, as for the
+r5000 (stock: the default 10). Applies with `patch -p1` in gcc-4.0.4/ of the 4.0.4a tree.
+With 10, a multiply by a constant becomes a shift and add sequence of up to 9 insns;
+Sony's compiler emits li/mult (li/mtlo/madd when added) for the longer ones.
+5 matches the retail choice of Persona 2 (PSP) at every cost-sensitive site (4 and 6 do
+not), and Sony's psp-gcc 3.3.3 uses 5 for the Allegrex in both SImode and DImode.
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -2136,7 +2136,7 @@
+         *total = COSTS_N_INSNS (mode == DImode ? 8 : 3);
+       else if (TUNE_MIPS6000)
+         *total = COSTS_N_INSNS (17);
+-      else if (TUNE_MIPS5000)
++      else if (TUNE_MIPS5000 || TUNE_ALLEGREX)
+         *total = COSTS_N_INSNS (5);
+       else
+         *total = COSTS_N_INSNS (10);
